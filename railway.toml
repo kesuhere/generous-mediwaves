@@ -1,0 +1,17 @@
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "npm run start"
+healthcheckPath = "/api/settings"
+healthcheckTimeout = 300
+
+[[services]]
+name = "backend"
+source = "server"
+startCommand = "node index.js"
+
+[[services]]
+name = "frontend"
+source = "client"
+startCommand = "npm run build && npx serve -s dist -l 3000"
