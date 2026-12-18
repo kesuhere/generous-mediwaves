@@ -5,7 +5,7 @@ nixPkgs = ["nodejs_20", "sqlite"]
 cmds = ["npm ci"]
 
 [phases.build]
-cmds = []
+cmds = ["mkdir -p uploads"]
 
 [start]
 cmd = "node index.js"
