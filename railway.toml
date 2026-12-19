@@ -11,6 +11,10 @@ source = "server"
 startCommand = "node index.js"
 healthcheckPath = "/api/settings"
 healthcheckTimeout = 300
+# Environment variables for backend
+[services.backend.variables]
+NODE_ENV = "production"
+FRONTEND_URL = "https://${{RAILWAY_PUBLIC_DOMAIN_FRONTEND}}"
 
 [[services]]
 name = "frontend"
@@ -18,3 +22,7 @@ source = "client"
 startCommand = "npm run build && npx serve -s dist -l $PORT"
 healthcheckPath = "/"
 healthcheckTimeout = 300
+# Environment variables for frontend
+[services.frontend.variables]
+NODE_ENV = "production"
+VITE_API_URL = "https://${{RAILWAY_PUBLIC_DOMAIN_BACKEND}}"

@@ -16,7 +16,10 @@ const PORT = process.env.PORT || 3001;
 const JWT_SECRET = 'generous-mediwaves-secret-key-2024';
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: process.env.FRONTEND_URL || true,
+  credentials: true
+}));
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
@@ -720,17 +723,19 @@ initDatabase().then(() => {
     res.json({ logoPath });
   });
 
-  // Serve static files from client build in production
-  app.use(express.static(path.join(__dirname, '../client/dist')));
+  // Serve static files from client build in production (only when not running as separate services)
+  if (process.env.NODE_ENV === 'production' && !process.env.RAILWAY_SERVICE_NAME) {
+    app.use(express.static(path.join(__dirname, '../client/dist')));
 
-  app.get('*', (req, res) => {
-    if (!req.path.startsWith('/api') && !req.path.startsWith('/uploads')) {
-      res.sendFile(path.join(__dirname, '../client/dist/index.html'));
-    }
-  });
+    app.get('*', (req, res) => {
+      if (!req.path.startsWith('/api') && !req.path.startsWith('/uploads')) {
+        res.sendFile(path.join(__dirname, '../client/dist/index.html'));
+      }
+    });
+  }
 
-  app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server running on http://0.0.0.0:${PORT}`);
   });
 }).catch(err => {
   console.error('Failed to initialize database:', err);
