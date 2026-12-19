@@ -1,0 +1,682 @@
+/**
+ * Generous Mediwaves - Admin Styles
+ */
+
+.gmw-admin .gmw-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.gmw-admin .gmw-stat-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border-left: 4px solid #2271b1;
+}
+
+.gmw-admin .gmw-stat-card.warning {
+    border-left-color: #ffb900;
+}
+
+.gmw-admin .gmw-stat-card.success {
+    border-left-color: #00a32a;
+}
+
+.gmw-admin .gmw-stat-card h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.gmw-admin .gmw-stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #222;
+    margin: 10px 0;
+}
+
+.gmw-admin .gmw-stat-card .button {
+    margin-top: 15px;
+}
+
+.gmw-admin .gmw-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.gmw-admin .gmw-form-container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    max-width: 800px;
+}
+
+.gmw-admin .gmw-form {
+    margin-top: 20px;
+}
+
+.gmw-admin .gmw-form-table th {
+    width: 200px;
+    padding: 15px 10px;
+}
+
+.gmw-admin .gmw-form-table td {
+    padding: 15px 10px;
+}
+
+.gmw-admin .gmw-form-table input,
+.gmw-admin .gmw-form-table textarea,
+.gmw-admin .gmw-form-table select {
+    width: 100%;
+    max-width: 400px;
+}
+
+.gmw-admin .gmw-form-table .regular-text {
+    width: 300px;
+}
+
+.gmw-admin .gmw-form-table .small-text {
+    width: 80px;
+}
+
+.gmw-admin .gmw-filters {
+    background: #fff;
+    padding: 15px 20px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin: 20px 0;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.gmw-admin .gmw-filters input[type="search"] {
+    flex: 1;
+    min-width: 250px;
+}
+
+.gmw-admin .gmw-filters select {
+    min-width: 180px;
+}
+
+.gmw-admin .gmw-filters .button {
+    height: 36px;
+}
+
+.gmw-admin .gmw-form-container {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 20px 0;
+    max-width: 800px;
+}
+
+.gmw-admin .gmw-form h2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.gmw-admin .gmw-form .form-table th {
+    width: 200px;
+    padding: 15px 10px;
+    font-weight: 600;
+}
+
+.gmw-admin .gmw-form .form-table td {
+    padding: 15px 10px;
+}
+
+.gmw-admin .gmw-form .regular-text {
+    width: 400px;
+}
+
+.gmw-admin .gmw-form .small-text {
+    width: 100px;
+}
+
+.gmw-admin .gmw-form .large-text {
+    width: 100%;
+    min-height: 100px;
+}
+
+.gmw-admin .form-table th label {
+    font-weight: 600;
+}
+
+.gmw-admin .form-table .description {
+    margin: 5px 0 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.gmw-admin .gmw-filters {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 15px 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.gmw-admin .gmw-filters input[type="search"] {
+    flex: 1;
+    min-width: 250px;
+}
+
+.gmw-admin .gmw-filters select {
+    min-width: 180px;
+}
+
+.gmw-admin .gmw-filters .button {
+    height: 36px;
+}
+
+.gmw-admin .wp-list-table .gmw-status {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.gmw-admin .gmw-status.gmw-pending { background: #fff3cd; color: #856404; }
+.gmw-admin .gmw-status.gmw-confirmed { background: #d1ecf1; color: #0c5460; }
+.gmw-admin .gmw-status.gmw-shipped { background: #cce5ff; color: #004085; }
+.gmw-admin .gmw-status.gmw-delivered { background: #d4edda; color: #155724; }
+.gmw-admin .gmw-status.gmw-cancelled { background: #f8d7da; color: #721c24; }
+.gmw-admin .gmw-status.gmw-active { background: #d4edda; color: #155724; }
+.gmw-admin .gmw-status.gmw-inactive { background: #f8d7da; color: #721c24; }
+.gmw-admin .gmw-status.gmw-paid { background: #d4edda; color: #155724; }
+.gmw-admin .gmw-status.gmw-pending { background: #fff3cd; color: #856404; }
+.gmw-admin .gmw-status.gmw-failed { background: #f8d7da; color: #721c24; }
+.gmw-admin .gmw-status.gmw-refunded { background: #cce5ff; color: #004085; }
+
+.gmw-admin .gmw-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+.gmw-admin .gmw-badge.gmw-featured { background: #fff3cd; color: #856404; }
+.gmw-admin .gmw-badge.gmw-sale { background: #f8d7da; color: #721c24; }
+.gmw-admin .gmw-badge.gmw-prescription { background: #f8d7da; color: #721c24; }
+.gmw-admin .gmw-badge.gmw-default { background: #2271b1; color: #fff; }
+
+.gmw-admin .gmw-form-container {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 20px 0;
+    max-width: 800px;
+}
+
+.gmw-admin .gmw-form h2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.gmw-admin .gmw-form .form-table th {
+    width: 200px;
+    padding: 15px 10px;
+    font-weight: 600;
+}
+
+.gmw-admin .gmw-form .form-table td {
+    padding: 15px 10px;
+}
+
+.gmw-admin .gmw-form .regular-text {
+    width: 400px;
+}
+
+.gmw-admin .gmw-form .small-text {
+    width: 100px;
+}
+
+.gmw-admin .gmw-form .large-text {
+    width: 100%;
+    min-height: 100px;
+}
+
+.gmw-admin .form-table th label {
+    font-weight: 600;
+}
+
+.gmw-admin .form-table .description {
+    margin: 5px 0 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.gmw-admin .gmw-form-container {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 20px 0;
+    max-width: 800px;
+}
+
+.gmw-admin .gmw-form h2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.gmw-admin .gmw-form .form-table th {
+    width: 200px;
+    padding: 15px 10px;
+    font-weight: 600;
+}
+
+.gmw-admin .gmw-form .form-table td {
+    padding: 15px 10px;
+}
+
+.gmw-admin .gmw-form .regular-text {
+    width: 400px;
+}
+
+.gmw-admin .gmw-form .small-text {
+    width: 100px;
+}
+
+.gmw-admin .gmw-form .large-text {
+    width: 100%;
+    min-height: 100px;
+}
+
+.gmw-admin .form-table th label {
+    font-weight: 600;
+}
+
+.gmw-admin .form-table .description {
+    margin: 5px 0 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.gmw-admin .gmw-filters {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 15px 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.gmw-admin .gmw-filters input[type="search"] {
+    flex: 1;
+    min-width: 250px;
+}
+
+.gmw-admin .gmw-filters select {
+    min-width: 180px;
+}
+
+.gmw-admin .gmw-filters .button {
+    height: 36px;
+}
+
+.gmw-admin .gmw-form-container {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 20px;
+    margin: 20px 0;
+    max-width: 800px;
+}
+
+.gmw-admin .gmw-form h2 {
+    margin-top: 0;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.gmw-admin .gmw-form .form-table th {
+    width: 200px;
+    padding: 15px 10px;
+    font-weight: 600;
+}
+
+.gmw-admin .gmw-form .form-table td {
+    padding: 15px 10px;
+}
+
+.gmw-admin .gmw-form .regular-text {
+    width: 400px;
+}
+
+.gmw-admin .gmw-form .small-text {
+    width: 100px;
+}
+
+.gmw-admin .gmw-form .large-text {
+    width: 100%;
+    min-height: 100px;
+}
+
+.gmw-admin .form-table th label {
+    font-weight: 600;
+}
+
+.gmw-admin .form-table .description {
+    margin: 5px 0 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.gmw-admin .gmw-addresses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.gmw-admin .gmw-address-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    background: #fff;
+}
+
+.gmw-admin .gmw-address-card header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.gmw-admin .gmw-address-card header h3 {
+    margin: 0;
+}
+
+.gmw-admin .gmw-address-card address {
+    font-style: normal;
+    line-height: 1.6;
+    color: #333;
+}
+
+.gmw-admin .gmw-address-card footer {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.gmw-admin .gmw-prescription-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.gmw-admin .gmw-prescription-info h4 {
+    margin: 0 0 4px;
+    font-size: 16px;
+}
+
+.gmw-admin .gmw-prescription-info time {
+    font-size: 13px;
+    color: #666;
+}
+
+.gmw-admin .gmw-prescription-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.gmw-admin .gmw-delete {
+    color: #dc3232 !important;
+}
+
+.gmw-admin .gmw-delete:hover {
+    background: #fcf0f0 !important;
+    color: #dc3232 !important;
+}
+
+.gmw-admin .gmw-form .form-table th {
+    width: 200px;
+    padding: 15px 10px;
+    font-weight: 600;
+}
+
+.gmw-admin .gmw-form .form-table td {
+    padding: 15px 10px;
+}
+
+.gmw-admin .gmw-form .regular-text {
+    width: 400px;
+}
+
+.gmw-admin .gmw-form .small-text {
+    width: 100px;
+}
+
+.gmw-admin .gmw-form .large-text {
+    width: 100%;
+    min-height: 100px;
+}
+
+.gmw-admin .form-table th label {
+    font-weight: 600;
+}
+
+.gmw-admin .form-table .description {
+    margin: 5px 0 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.gmw-admin .gmw-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.gmw-admin .gmw-section-header h2 {
+    margin: 0;
+}
+
+.gmw-admin .gmw-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.gmw-admin .gmw-stat-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border-left: 4px solid #2271b1;
+}
+
+.gmw-admin .gmw-stat-card.warning {
+    border-left-color: #ffb900;
+}
+
+.gmw-admin .gmw-stat-card.success {
+    border-left-color: #00a32a;
+}
+
+.gmw-admin .gmw-stat-card h3 {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.gmw-admin .gmw-stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #222;
+    margin: 10px 0;
+}
+
+.gmw-admin .gmw-stat-card .button {
+    margin-top: 15px;
+}
+
+.gmw-admin .gmw-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.gmw-admin .gmw-dashboard-widgets {
+    margin-bottom: 30px;
+}
+
+.gmw-admin .gmw-recent-orders {
+    margin-top: 30px;
+}
+
+.gmw-admin .gmw-address-card address {
+    font-style: normal;
+    line-height: 1.6;
+    color: #333;
+}
+
+.gmw-admin .gmw-address-card footer {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.gmw-admin .gmw-prescription-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.gmw-admin .gmw-prescription-info h4 {
+    margin: 0 0 4px;
+    font-size: 16px;
+}
+
+.gmw-admin .gmw-prescription-info time {
+    font-size: 13px;
+    color: #666;
+}
+
+.gmw-admin .gmw-prescription-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.gmw-admin .gmw-delete {
+    color: #dc3232 !important;
+}
+
+.gmw-admin .gmw-delete:hover {
+    background: #fcf0f0 !important;
+    color: #dc3232 !important;
+}
+
+.gmw-admin .gmw-form .form-table th {
+    width: 200px;
+    padding: 15px 10px;
+    font-weight: 600;
+}
+
+.gmw-admin .gmw-form .form-table td {
+    padding: 15px 10px;
+}
+
+.gmw-admin .gmw-form .regular-text {
+    width: 400px;
+}
+
+.gmw-admin .gmw-form .small-text {
+    width: 100px;
+}
+
+.gmw-admin .gmw-form .large-text {
+    width: 100%;
+    min-height: 100px;
+}
+
+.gmw-admin .form-table th label {
+    font-weight: 600;
+}
+
+.gmw-admin .form-table .description {
+    margin: 5px 0 0;
+    color: #666;
+    font-size: 13px;
+}
+
+.gmw-admin .gmw-form .form-table th {
+    width: 200px;
+    padding: 15px 10px;
+    font-weight: 600;
+}
+
+.gmw-admin .gmw-form .form-table td {
+    padding: 15px 10px;
+}
+
+.gmw-admin .gmw-form .regular-text {
+    width: 400px;
+}
+
+.gmw-admin .gmw-form .small-text {
+    width: 100px;
+}
+
+.gmw-admin .gmw-form .large-text {
+    width: 100%;
+    min-height: 100px;
+}
+
+.gmw-admin .form-table th label {
+    font-weight: 600.
+}
+
+.gmw-admin .form-table .description {
+    margin: 5px 0 0;
+    color: #666;
+    font-size: 13px.
+}

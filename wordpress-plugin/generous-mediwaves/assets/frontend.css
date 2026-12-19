@@ -1,0 +1,1187 @@
+/**
+ * Generous Mediwaves - Frontend Styles
+ */
+
+/* Products Grid */
+.gmw-products {
+    display: grid;
+    gap: 24px;
+}
+
+.gmw-products.gmw-col-2 { grid-template-columns: repeat(2, 1fr); }
+.gmw-products.gmw-col-3 { grid-template-columns: repeat(3, 1fr); }
+.gmw-products.gmw-col-4 { grid-template-columns: repeat(4, 1fr); }
+.gmw-products.gmw-col-5 { grid-template-columns: repeat(5, 1fr); }
+
+@media (max-width: 1200px) {
+    .gmw-products.gmw-col-5 { grid-template-columns: repeat(4, 1fr); }
+    .gmw-products.gmw-col-4 { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px) {
+    .gmw-products.gmw-col-3,
+    .gmw-products.gmw-col-4,
+    .gmw-products.gmw-col-5 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .gmw-products { grid-template-columns: 1fr !important; }
+}
+
+.gmw-product-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+
+.gmw-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+.gmw-product-image {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #f5f5f5;
+    position: relative;
+}
+
+.gmw-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gmw-product-card:hover .gmw-product-image img {
+    transform: scale(1.05);
+}
+
+.gmw-product-image.gmw-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f5f5;
+    color: #ccc;
+    font-size: 48px;
+}
+
+.gmw-product-badges {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 10;
+}
+
+.gmw-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.gmw-badge.gmw-featured { background: #fff3cd; color: #856404; }
+.gmw-badge.gmw-sale { background: #f8d7da; color: #721c24; }
+.gmw-badge.gmw-prescription { background: #f8d7da; color: #721c24; }
+.gmw-badge.gmw-new { background: #d4edda; color: #155724; }
+
+.gmw-product-info {
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.gmw-product-name {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1a1a1a;
+}
+
+.gmw-product-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2271b1;
+    margin-bottom: 8px;
+}
+
+.gmw-original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 14px;
+    font-weight: 400;
+    margin-left: 8px;
+}
+
+.gmw-product-excerpt {
+    margin: 0 0 12px;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.gmw-product-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.gmw-product-actions .button {
+    flex: 1;
+    text-align: center;
+    padding: 10px 12px;
+    font-size: 13px;
+}
+
+.gmw-product-actions .gmw-add-to-cart {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+}
+
+.gmw-product-actions .gmw-add-to-cart:hover {
+    background: #1d64a0;
+    border-color: #1d64a0;
+}
+
+.gmw-product-actions .button-secondary {
+    background: #f0f0f1;
+    border-color: #ddd;
+    color: #333;
+}
+
+.gmw-no-products {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.gmw-no-products .dashicons {
+    font-size: 64px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+/* Single Product */
+.gmw-single-product {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+@media (max-width: 768px) {
+    .gmw-single-product {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gmw-main-image {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.gmw-main-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.gmw-thumbnails {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.gmw-thumbnails img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+    opacity: 0.6;
+    border: 2px solid transparent;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.gmw-thumbnails img:hover,
+.gmw-thumbnails img.active {
+    opacity: 1;
+    border-color: #2271b1;
+}
+
+.gmw-product-details h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.gmw-product-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+    color: #666;
+    font-size: 14px;
+}
+
+.gmw-product-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.gmw-product-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.gmw-product-price {
+    font-size: 28px;
+    font-weight: 700;
+    color: #2271b1;
+    margin: 16px 0;
+}
+
+.gmw-original-price {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 18px;
+    font-weight: 400;
+    margin-left: 10px;
+}
+
+.gmw-product-short-description {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.gmw-product-description {
+    line-height: 1.7;
+    color: #333;
+}
+
+.gmw-product-description h2,
+.gmw-product-description h3 {
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+.gmw-product-description ul,
+.gmw-product-description ol {
+    margin-left: 20px;
+}
+
+.gmw-product-actions {
+    margin-top: 24px;
+}
+
+.gmw-quantity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.gmw-quantity label {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.gmw-qty-input {
+    width: 80px;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.gmw-add-to-cart {
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gmw-product-stock {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.gmw-out-of-stock {
+    background: #fdeaea;
+    color: #dc3232;
+}
+
+.gmw-low-stock {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.gmw-in-stock {
+    background: #d4edda;
+    color: #155724;
+}
+
+.gmw-prescription-notice {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.gmw-prescription-notice .dashicons {
+    color: #ffc107;
+    font-size: 24px;
+    margin-top: 2px;
+}
+
+.gmw-prescription-notice p {
+    margin: 0;
+    color: #856404;
+}
+
+/* Categories Grid */
+.gmw-categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+@media (max-width: 768px) {
+    .gmw-categories-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gmw-category-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.gmw-category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.gmw-category-image {
+    height: 150px;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.gmw-category-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.gmw-category-card:hover .gmw-category-image img {
+    transform: scale(1.05);
+}
+
+.gmw-category-image.gmw-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f0f1;
+    color: #ccc;
+    font-size: 48px;
+}
+
+.gmw-category-info {
+    padding: 20px;
+}
+
+.gmw-category-info h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.gmw-category-info p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Cart */
+.gmw-cart {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.gmw-cart h2 {
+    margin-bottom: 24px;
+}
+
+.gmw-cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+}
+
+.gmw-cart-table th,
+.gmw-cart-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.gmw-cart-table th {
+    background: #fafafa;
+    font-weight: 600;
+    color: #333;
+}
+
+.gmw-cart-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.gmw-cart-item-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.gmw-cart-item-details {
+    flex: 1;
+}
+
+.gmw-cart-item-name {
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.gmw-cart-item-meta {
+    font-size: 13px;
+    color: #666;
+}
+
+.gmw-cart-qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gmw-qty-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #ddd;
+    background: #fff;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.gmw-qty-btn:hover {
+    background: #f5f5f5;
+}
+
+.gmw-qty-input {
+    width: 50px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 14px;
+}
+
+.gmw-cart-item-total {
+    font-weight: 600;
+    color: #2271b1;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.gmw-cart-item-remove {
+    color: #dc3232;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gmw-cart-item-remove:hover {
+    background: #fdeaea;
+    border-radius: 4px;
+}
+
+.gmw-cart-summary {
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 24px;
+}
+
+.gmw-cart-summary h3 {
+    margin: 0 0 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eee;
+}
+
+.gmw-summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    color: #333;
+}
+
+.gmw-summary-row.gmw-total {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2271b1;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+    margin-top: 8px;
+}
+
+.gmw-proceed-checkout {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 14px 24px;
+    margin-top: 20px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gmw-continue-shopping {
+    text-align: center;
+    margin-top: 16px;
+}
+
+.gmw-empty-cart {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.gmw-empty-cart .dashicons {
+    font-size: 64px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+/* Checkout */
+.gmw-checkout {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.gmw-checkout-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.gmw-checkout-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 32px;
+}
+
+@media (max-width: 900px) {
+    .gmw-checkout-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gmw-checkout-section {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.gmw-checkout-section h3 {
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 18px;
+}
+
+.gmw-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 600px) {
+    .gmw-form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gmw-form-group {
+    margin-bottom: 16px;
+}
+
+.gmw-form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #333;
+}
+
+.gmw-form-group .required {
+    color: #dc3232;
+}
+
+.gmw-form-group input,
+.gmw-form-group select,
+.gmw-form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.gmw-form-group input:focus,
+.gmw-form-group select:focus,
+.gmw-form-group textarea:focus {
+    outline: none;
+    border-color: #2271b1;
+    box-shadow: 0 0 0 3px rgba(34, 113, 177, 0.15);
+}
+
+.gmw-checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.gmw-checkout-grid > .gmw-checkout-left {
+    min-width: 0;
+}
+
+.gmw-checkout-right {
+    position: sticky;
+    top: 32px;
+}
+
+.gmw-order-summary {
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.gmw-order-summary h3 {
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 18px;
+}
+
+.gmw-order-items {
+    margin-bottom: 20px;
+}
+
+.gmw-order-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.gmw-order-item:last-child {
+    border-bottom: none;
+}
+
+.gmw-payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gmw-payment-option {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.gmw-payment-option:hover {
+    border-color: #2271b1;
+}
+
+.gmw-payment-option input {
+    display: none;
+}
+
+.gmw-payment-option input:checked + .gmw-payment-label {
+    border-color: #2271b1;
+    background: #f0f7ff;
+}
+
+.gmw-payment-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.gmw-payment-label strong {
+    font-size: 15px;
+    color: #333;
+}
+
+.gmw-payment-label small {
+    color: #666;
+    font-size: 13px;
+}
+
+.gmw-prescription-upload {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+.gmw-prescription-upload h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+.gmw-prescription-upload p {
+    margin: 0 0 12px;
+    color: #666;
+    font-size: 14px;
+}
+
+.gmw-prescription-upload input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.gmw-prescription-upload .description {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: #666;
+}
+
+.gmw-checkout-actions {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.gmw-place-order {
+    width: 100%;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Account */
+.gmw-account {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+@media (max-width: 768px) {
+    .gmw-account {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gmw-account-sidebar {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    overflow: hidden;
+    height: fit-content;
+    position: sticky;
+    top: 32px;
+}
+
+.gmw-account-header {
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.gmw-account-avatar {
+    margin-bottom: 15px;
+}
+
+.gmw-account-header h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+}
+
+.gmw-account-header p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.gmw-account-nav {
+    padding: 10px;
+}
+
+.gmw-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 6px;
+    color: #333;
+    text-decoration: none;
+    transition: background 0.2s;
+    margin-bottom: 4px;
+}
+
+.gmw-nav-item:hover,
+.gmw-nav-item.active {
+    background: #f0f0f1;
+    color: #2271b1;
+}
+
+.gmw-nav-item .dashicons {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+
+.gmw-count {
+    background: #2271b1;
+    color: #fff;
+    border-radius: 10px;
+    padding: 0 6px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-left: auto;
+}
+
+.gmw-nav-item.gmw-logout {
+    color: #dc3232;
+    border-top: 1px solid #eee;
+    margin-top: 10px;
+    padding-top: 15px;
+}
+
+.gmw-nav-item.gmw-logout:hover {
+    background: #fcf0f0;
+    color: #dc3232;
+}
+
+.gmw-account-content {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    padding: 30px;
+}
+
+.gmw-tab-panel {
+    display: none;
+}
+
+.gmw-tab-panel.active {
+    display: block;
+}
+
+.gmw-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.gmw-section-header h2 {
+    margin: 0;
+}
+
+.gmw-empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+}
+
+.gmw-empty-state .dashicons {
+    font-size: 64px;
+    margin-bottom: 15px;
+    opacity: 0.5;
+}
+
+.gmw-orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.gmw-order-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.gmw-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #fafafa;
+    border-bottom: 1px solid #eee;
+}
+
+.gmw-order-info h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.gmw-order-info time {
+    font-size: 13px;
+    color: #666;
+}
+
+.gmw-order-status {
+    display: flex;
+    gap: 10px;
+}
+
+.gmw-order-items {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.gmw-order-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.gmw-order-item:last-child {
+    border-bottom: none;
+}
+
+.gmw-order-item-image {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.gmw-order-item-details {
+    flex: 1;
+}
+
+.gmw-order-item-details h4 {
+    margin: 0 0 4px;
+    font-size: 14px;
+}
+
+.gmw-order-item-qty {
+    font-size: 13px;
+    color: #666;
+}
+
+.gmw-order-item-total {
+    font-weight: bold;
+    color: #2271b1;
+}
+
+.gmw-order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #fafafa;
+}
+
+.gmw-order-total strong {
+    font-size: 16px;
+}
+
+.gmw-addresses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.gmw-address-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.gmw-address-card header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.gmw-address-card address {
+    font-style: normal;
+    line-height: 1.6;
+    color: #333;
+}
+
+.gmw-address-card footer {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.gmw-profile-form .form-table th {
+    width: 200px;
+}
+
+.gmw-prescription-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.gmw-prescription-info h4 {
+    margin: 0 0 4px;
+}
+
+.gmw-prescription-info time {
+    font-size: 13px;
+    color: #666;
+}
+
+.gmw-prescription-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.gmw-addresses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.gmw-address-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.gmw-address-card header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.gmw-address-card address {
+    font-style: normal;
+    line-height: 1.6;
+    color: #333;
+}
+
+.gmw-address-card footer {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.gmw-profile-form .form-table th {
+    width: 200px;
+}
+
+.gmw-prescription-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.gmw-prescription-info h4 {
+    margin: 0 0 4px;
+}
+
+.gmw-prescription-info time {
+    font-size: 13px;
+    color: #666.
+}
+
+.gmw-prescription-actions {
+    display: flex;
+    gap: 10px.
+}
+
+@media (max-width: 768px) {
+    .gmw-account {
+        grid-template-columns: 1fr;
+    }
+    .gmw-account-sidebar {
+        position: static;
+    }
+}
